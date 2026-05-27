@@ -10,8 +10,11 @@ const NEW_MESH_CONFIG: SceneConfig = {
     tiltFixXDeg: -90, // 把 PCA 算出的「最扁方向」翻成站立
     tiltFixYDeg: -10, // 補正建築物面向的水平偏角
   },
-  toggleHref: "/old",
-  toggleLabel: "Go to square",
+  prevHref: "/night_square",
+  prevLabel: "Night Square",
+  nextHref: "/square",
+  nextLabel: "Square Mesh",
+  title: "Entrance",
 };
 
 export default function Page() {

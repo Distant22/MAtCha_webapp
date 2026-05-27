@@ -36,10 +36,16 @@ export type SceneConfig = {
   initialYawDeg: number;
   /** Mesh 擺正方式 */
   meshTransform: MeshTransform;
-  /** 切換按鈕指向的 URL */
-  toggleHref: string;
-  /** 切換按鈕顯示文字 */
-  toggleLabel: string;
+  /** 目前場景的顯示名稱（顯示在左右箭頭之間） */
+  title: string;
+  /** 「上一個 mesh」箭頭指向的 URL */
+  prevHref: string;
+  /** 「上一個 mesh」的無障礙標籤 */
+  prevLabel: string;
+  /** 「下一個 mesh」箭頭指向的 URL */
+  nextHref: string;
+  /** 「下一個 mesh」的無障礙標籤 */
+  nextLabel: string;
 };
 
 /* -------------------------------------------------------------------------- */
@@ -348,40 +354,65 @@ export default function SceneViewer({ config }: { config: SceneConfig }) {
       {/* 3D 畫布 */}
       <div ref={containerRef} className="fixed top-0 left-0 w-screen h-screen z-10" />
 
-      {/* 左上角：切換 mesh 的箭頭 */}
-      <Link
-        href={config.toggleHref}
-        prefetch={false}
-        className="fixed top-6 left-6 z-40 group flex items-center gap-3 pointer-events-auto select-none bg-neutral-950/40 px-4 py-3 rounded-xl backdrop-blur-md border border-stone-800/40 hover:border-stone-500/60 hover:bg-neutral-950/60 transition-colors"
+      {/* 左上：上一個 / 場景名稱 / 下一個 */}
+      <nav
+        aria-label="切換場景"
+        className="fixed top-6 left-6 z-40 flex items-center gap-2 sm:gap-3 pointer-events-auto select-none bg-neutral-950/40 px-3 sm:px-4 py-2 sm:py-3 rounded-xl backdrop-blur-md border border-stone-800/40"
       >
-        <svg
-          xmlns="http://www.w3.org/2000/svg"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth={1.5}
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          className="w-5 h-5 text-stone-300 group-hover:-translate-x-0.5 transition-transform"
+        <Link
+          href={config.prevHref}
+          prefetch={false}
+          aria-label={`上一個：${config.prevLabel}`}
+          className="group flex items-center justify-center w-8 h-8 rounded-lg text-stone-300 hover:bg-stone-100/5 hover:text-stone-100 transition-colors"
         >
-          <path d="M15 18l-6-6 6-6" />
-        </svg>
-        <span className="font-sans text-xs tracking-[0.2em] uppercase text-stone-300 font-light">
-          {config.toggleLabel}
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth={1.5}
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            className="w-5 h-5 group-hover:-translate-x-0.5 transition-transform"
+          >
+            <path d="M15 18l-6-6 6-6" />
+          </svg>
+        </Link>
+        <span className="font-sans text-xs tracking-[0.2em] uppercase text-stone-200 font-light px-1 min-w-0">
+          {config.title}
         </span>
-      </Link>
+        <Link
+          href={config.nextHref}
+          prefetch={false}
+          aria-label={`下一個：${config.nextLabel}`}
+          className="group flex items-center justify-center w-8 h-8 rounded-lg text-stone-300 hover:bg-stone-100/5 hover:text-stone-100 transition-colors"
+        >
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth={1.5}
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            className="w-5 h-5 group-hover:translate-x-0.5 transition-transform"
+          >
+            <path d="M9 18l6-6-6-6" />
+          </svg>
+        </Link>
+      </nav>
 
       {/* RWD 文青風彈窗 */}
       <div className="fixed inset-0 z-30 pointer-events-none flex items-end justify-center md:justify-start md:items-end md:p-12 p-6">
         <div className="pointer-events-auto select-none bg-neutral-950/40 p-6 rounded-xl backdrop-blur-md border border-stone-800/40 w-full max-w-[calc(100vw-3rem)] md:max-w-md shadow-2xl">
           <p className="font-sans text-sm md:text-md tracking-[0.2em] uppercase text-stone-300 font-light leading-relaxed mb-4 md:mb-6">
-            MAtCha Reconstructed Scene
+            MAtCha Result
           </p>
           <p className="hidden md:block font-serif text-xs italic text-stone-500 tracking-wide leading-loose">
-            使用鍵盤 <span className="not-italic text-stone-300 font-sans mx-1">↑ ↓ ← →</span> 可以移動場景
+            Use the <span className="not-italic text-stone-300 font-sans mx-1">↑ ↓ ← →</span> keys to look around the scene
           </p>
           <p className="block md:hidden font-serif text-xs italic text-stone-400 tracking-wide leading-loose">
-            滑動螢幕可以移動場景
+            Swipe the screen to look around the scene
           </p>
         </div>
       </div>
